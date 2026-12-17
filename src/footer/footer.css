@@ -1,0 +1,37 @@
+.all_footer {
+    background-color: rgba(191, 191, 191, 0.949);
+    color: black;
+    width: 100%;
+    padding: 40px 0;
+}
+
+.all-items {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 100px;
+}
+
+.footer-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-item img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.footer-item h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.footer-item p {
+    font-size: 14px;
+    color: #555;
+}

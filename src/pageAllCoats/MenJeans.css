@@ -1,0 +1,110 @@
+.jeans-page {
+  width: 100%;
+  background: transparent;
+  background: #fff;
+  padding: clamp(24px, 3vw, 56px) 3.1% clamp(40px, 5vw, 96px);
+  box-sizing: border-box;
+  font-family: "Judson", "Playfair Display", "Times New Roman", serif;
+}
+
+/* заголовок */
+.jeans-head {
+  text-align: center;
+  margin-bottom: clamp(24px, 3.5vw, 64px);
+}
+
+.jeans-head h1 {
+  margin: 0;
+  font-size: clamp(40px, 5.4vw, 100px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em; /* чтобы слово было ровно по центру */
+}
+
+.jeans-head p {
+  margin: 0;
+  font-size: clamp(9px, 0.75vw, 14px);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.jeans-head p:first-of-type {
+  margin-top: clamp(6px, 0.8vw, 14px);
+}
+
+/* сетка 5 колонок, как в Figma */
+.jeans-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 7%;
+  row-gap: clamp(20px, 2.4vw, 44px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* карточка: резкое появление по очереди (задержка в JSX) */
+.Jeans-Men {
+  min-width: 0;
+  animation: jeansShow 0s linear both;
+}
+
+/* рамка фото: обрезает увеличение при наведении */
+.Jeans-Men__photo {
+  aspect-ratio: 82 / 144;
+  overflow: hidden;
+}
+
+.Jeans-Men__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+
+  /* убираем фон: светлое становится прозрачным на странице */
+  mix-blend-mode: multiply;
+  filter: brightness(1.08) contrast(1.06);
+}
+
+.Jeans-Men:hover .Jeans-Men__photo img {
+  transform: scale(1.05);
+}
+
+/* фото со светло-серым фоном: сильнее осветляем, чтобы фон ушёл */
+.Jeans-Men:nth-child(5) .Jeans-Men__photo img {
+  filter: brightness(1.15) contrast(1.25);
+}
+
+/* название и цена */
+.Jeans-Men h3 {
+  margin: clamp(5px, 0.6vw, 10px) 0 0;
+  font-size: clamp(9px, 0.75vw, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.Jeans-Men p {
+  margin: 2px 0 0;
+  font-size: clamp(9px, 0.75vw, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@keyframes jeansShow {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* планшет и телефон */
+@media (max-width: 900px) {
+  .jeans-grid { grid-template-columns: repeat(3, 1fr); column-gap: 4%; }
+  .Jeans-Men h3, .Jeans-Men p { font-size: 12px; }
+  .jeans-head h1 { letter-spacing: 0.2em; padding-left: 0.2em; }
+}
+
+@media (max-width: 560px) {
+  .jeans-grid { grid-template-columns: repeat(2, 1fr); column-gap: 5%; }
+}

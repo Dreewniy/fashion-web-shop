@@ -1,0 +1,119 @@
+.women-trousers-page {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  background: #fff;
+  color: #000;
+  padding: clamp(32px, 4vw, 72px) 3.1% clamp(40px, 5vw, 96px);
+  box-sizing: border-box;
+  font-family: "Judson", "Playfair Display", "Times New Roman", serif;
+}
+
+/* минималистичный заголовок */
+.women-trousers-head {
+  text-align: center;
+  margin-bottom: clamp(32px, 4vw, 72px);
+  padding-bottom: clamp(16px, 2vw, 28px);
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.women-trousers-head h1 {
+  margin: 0 0 clamp(8px, 1vw, 16px);
+  font-size: clamp(24px, 2.6vw, 44px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+}
+
+.women-trousers-head p {
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(9px, 0.7vw, 12px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #777;
+}
+
+.women-trousers-head p + p::before {
+  content: "·";
+  margin: 0 12px;
+  color: #bbb;
+}
+
+/* сетка 5 колонок */
+.women-trousers-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 6%;
+  row-gap: clamp(20px, 2.6vw, 48px);
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* карточка: резкое появление по очереди */
+.women-trousers-card {
+  min-width: 0;
+  animation: womenTrousersShow 0.01s linear backwards;
+}
+
+@keyframes womenTrousersShow {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* фото без фона: светлый фон растворяется в белый */
+.women-trousers-photo {
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #fff;
+}
+
+.women-trousers-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.4s ease;
+  mix-blend-mode: multiply;
+  filter: brightness(1.12) contrast(1.25) saturate(1.05);
+}
+
+.women-trousers-card:hover .women-trousers-photo img {
+  transform: scale(1.05);
+}
+
+/* название и цена */
+.women-trousers-card h4 {
+  margin: clamp(6px, 0.7vw, 12px) 0 0;
+  font-size: clamp(9px, 0.75vw, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.women-trousers-card p {
+  margin: 2px 0 0;
+  font-size: clamp(9px, 0.75vw, 14px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* планшет и телефон */
+@media (max-width: 900px) {
+  .women-trousers-grid { grid-template-columns: repeat(3, 1fr); column-gap: 4%; }
+  .women-trousers-card h4,
+  .women-trousers-card p { font-size: 12px; }
+  .women-trousers-head h1 { letter-spacing: 0.25em; padding-left: 0.25em; }
+}
+
+@media (max-width: 560px) {
+  .women-trousers-grid { grid-template-columns: repeat(2, 1fr); column-gap: 5%; }
+  .women-trousers-head p { display: block; }
+  .women-trousers-head p + p::before { content: none; }
+}

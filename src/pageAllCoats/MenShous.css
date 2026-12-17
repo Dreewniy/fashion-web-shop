@@ -1,0 +1,143 @@
+/* Белый фон на всю страницу, без серых полей по бокам */
+html,
+body {
+    background: #fff;
+    margin: 0;
+    overflow-x: clip;
+}
+
+.shoes {
+    /* растягиваем блок на всю ширину экрана, даже если родитель ограничен */
+    width: 100vw;
+    max-width: none;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+    padding: 40px 3% 80px;
+    background: #fff;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Georgia, serif;
+    color: #000;
+}
+
+.shoes *,
+.shoes *::before,
+.shoes *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- Заголовок ---------- */
+.shoes-head {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.shoes-head h1 {
+    margin: 0 0 12px;
+    font-size: clamp(32px, 6vw, 72px);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    padding-left: 0.3em; /* компенсирует letter-spacing, чтобы текст был по центру */
+}
+
+.shoes-head p {
+    margin: 0;
+    font-size: clamp(10px, 1.2vw, 14px);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+
+/* ---------- Сетка ---------- */
+.shoes-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px 20px;
+    width: 100%;
+}
+
+/* ---------- Карточка ---------- */
+.shoes-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    opacity: 0;
+    animation: shoesFadeUp 0.6s ease forwards;
+}
+
+.shoes-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: transparent;
+}
+
+.shoes-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* обувь не обрезается */
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.shoes-card:hover .shoes-img-wrap img {
+    transform: scale(1.05);
+}
+
+.shoes-info {
+    margin-top: 10px;
+}
+
+.shoes-info h3 {
+    margin: 0;
+    font-size: clamp(9px, 0.9vw, 12px);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+
+.shoes-info p {
+    margin: 4px 0 0;
+    font-size: clamp(9px, 0.9vw, 12px);
+    font-weight: 700;
+}
+
+/* ---------- Анимация ---------- */
+@keyframes shoesFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Планшет ---------- */
+@media (max-width: 1024px) {
+    .shoes-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px 16px;
+    }
+}
+
+/* ---------- Мобильные ---------- */
+@media (max-width: 600px) {
+    .shoes {
+        padding: 24px 12px 60px;
+    }
+
+    .shoes-head {
+        margin-bottom: 28px;
+    }
+
+    .shoes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 10px;
+    }
+
+    .shoes-info h3,
+    .shoes-info p {
+        font-size: 11px;
+    }
+}

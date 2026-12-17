@@ -1,0 +1,139 @@
+.models-page {
+    --header-h: 50px;      /* высота чёрной верхней полосы сайта */
+    --clothes-bg: #eef1f2; /* единственный фон под вещами */
+
+    position: relative;
+    height: calc(100vh - var(--header-h));
+    display: grid;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 6vw;
+    padding: 64px 8vw 28px;
+    background: #fff;
+    color: #000;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Назад */
+.models-back {
+    position: absolute;
+    top: 24px;
+    left: 8vw;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.models-back:hover {
+    color: #000;
+}
+
+/* ВЕЩИ (слева): один общий фон на весь столбец */
+.models-clothes {
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
+    height: 100%;
+    background: var(--clothes-bg);
+    overflow: hidden;
+}
+
+.models-clothes__item {
+    margin: 0;
+    min-height: 0;
+    overflow: hidden;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.4s ease;
+}
+
+.models-clothes__item.is-active,
+.models-clothes__item:hover {
+    opacity: 1;
+}
+
+.models-clothes__item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;               /* убирает белый фон фото */
+    filter: brightness(1.04) contrast(1.02); /* подтягивает светло-серый фон к белому */
+    transition: transform 0.6s ease;
+}
+
+.models-clothes__item:hover img {
+    transform: scale(1.04);
+}
+
+/* ТЕКСТ (справа, по центру) */
+.models-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    animation: modelsFade 0.5s ease both;
+}
+
+.models-info__category {
+    margin-bottom: 18px;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.models-info__title {
+    margin: 0 0 24px;
+    font-size: clamp(36px, 5vw, 80px);
+    font-weight: 400;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.models-info__text {
+    max-width: 380px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #777;
+}
+
+@keyframes modelsFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Телефон и планшет: тут можно листать */
+@media (max-width: 900px) {
+    .models-page {
+        height: auto;
+        min-height: calc(100vh - var(--header-h));
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 80px 6vw 40px;
+        overflow: visible;
+    }
+
+    .models-back {
+        left: 6vw;
+    }
+
+    .models-clothes {
+        height: auto;
+        grid-auto-rows: 320px;
+    }
+}

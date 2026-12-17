@@ -1,0 +1,42 @@
+.shop-variants {
+    margin: 60px auto 0;
+    max-width: 900px;
+    text-align: center;
+}
+
+.shop-variants-title {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.shop-variants-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.shop-variant {
+    width: 90px;
+    height: 90px;
+    padding: 6px;
+    border: 2px solid transparent;
+    opacity: 0.6;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.shop-variant:hover {
+    opacity: 1;
+}
+
+.shop-variant.active {
+    border-color: #000;
+    opacity: 1;
+}
+
+.shop-variant img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
