@@ -232,7 +232,7 @@ function getSessionUser(req) {
 
     return db.prepare('SELECT id, name, email FROM users WHERE id = ?').get(session.user_id) ?? null
 }
-// Кто сейчас вошёл
+
 app.get('/api/me', (req, res) => {
     const user = getSessionUser(req)
 
@@ -243,7 +243,7 @@ app.get('/api/me', (req, res) => {
     return res.json({ ok: true, user })
 })
 
-// ---------- КОРЗИНА ----------
+
 function requireUser(req, res) {
     const user = getSessionUser(req)
     if (!user) {
@@ -264,14 +264,14 @@ function parseQuantity(value) {
     return Number.isInteger(n) && n >= 1 && n <= 99 ? n : null
 }
 
-// Получить корзину
+
 app.get('/api/cart', (req, res) => {
     const user = requireUser(req, res)
     if (!user) return
     return res.json({ ok: true, items: getCart(user.id) })
 })
 
-// Добавить товар (если уже есть, количество увеличится)
+
 app.post('/api/cart', (req, res) => {
     const user = requireUser(req, res)
     if (!user) return
@@ -293,7 +293,7 @@ app.post('/api/cart', (req, res) => {
     return res.json({ ok: true, items: getCart(user.id) })
 })
 
-// Задать точное количество (0 или меньше удаляет товар)
+
 app.patch('/api/cart/:productId', (req, res) => {
     const user = requireUser(req, res)
     if (!user) return
@@ -316,7 +316,7 @@ app.patch('/api/cart/:productId', (req, res) => {
     return res.json({ ok: true, items: getCart(user.id) })
 })
 
-// Удалить один товар
+
 app.delete('/api/cart/:productId', (req, res) => {
     const user = requireUser(req, res)
     if (!user) return
@@ -327,7 +327,7 @@ app.delete('/api/cart/:productId', (req, res) => {
     return res.json({ ok: true, items: getCart(user.id) })
 })
 
-// Очистить корзину
+
 app.delete('/api/cart', (req, res) => {
     const user = requireUser(req, res)
     if (!user) return
