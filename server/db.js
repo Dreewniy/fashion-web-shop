@@ -49,4 +49,13 @@ db.exec(`
         created_at INTEGER NOT NULL
     )
 `)
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS social_accounts (
+        provider TEXT NOT NULL,
+        provider_user_id TEXT NOT NULL,
+        user_id INTEGER NOT NULL,
+        PRIMARY KEY (provider, provider_user_id)
+    )
+`)
 export default db

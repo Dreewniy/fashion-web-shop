@@ -2,11 +2,9 @@ import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../context/LoginContext";
 import premiumModel from "../assets/premiumImg/premiumModel.png";
 import "./Login.css";
+import SocialLogin from "./SocialLogin";
+import { useNavigate } from "react-router-dom";
 
-
-// =========================================
-// ГЛАЗОК У ПАРОЛЯ
-// =========================================
 
 function PasswordInput({ value, onChange, placeholder, autoComplete, minLength }) {
     const [show, setShow] = useState(false);
@@ -48,9 +46,6 @@ function PasswordInput({ value, onChange, placeholder, autoComplete, minLength }
     );
 }
 
-// =========================================
-// ТАЙМЕР ОБРАТНОГО ОТСЧЁТА
-// =========================================
 
 function useCountdown() {
     const [endsAt, setEndsAt] = useState(0);
@@ -70,9 +65,6 @@ function useCountdown() {
 const formatTime = s =>
     `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-// =========================================
-// AUTH SHELL
-// =========================================
 
 function AuthShell({ children }) {
     return (
@@ -121,12 +113,10 @@ function AuthShell({ children }) {
     );
 }
 
-// =========================================
-// LOGIN
-// =========================================
+
 
 function Login() {
-
+const navigate = useNavigate();
     const {
         user,
         loading,
@@ -153,23 +143,16 @@ function Login() {
     const [showDelete, setShowDelete] = useState(false);
     const [deletePassword, setDeletePassword] = useState("");
 
-    // таймеры: жизнь кода (5 минут) и пауза перед повторной отправкой (60 сек)
     const [codeLeft, startCodeTimer] = useCountdown();
     const [resendLeft, startResendTimer] = useCountdown();
 
-    // =========================================
-    // CHANGE AUTH MODE
-    // =========================================
+
 
     function goMode(next) {
         setMode(next);
         setStep("form");
         setError("");
     }
-
-    // =========================================
-    // SIGN IN
-    // =========================================
 
     async function handleSignIn(e) {
         e.preventDefault();
@@ -184,9 +167,6 @@ function Login() {
         setError("");
     }
 
-    // =========================================
-    // SIGN UP
-    // =========================================
 
     async function handleSignUp(e) {
         e.preventDefault();
@@ -204,10 +184,6 @@ function Login() {
         setError("");
         setStep("code");
     }
-
-    // =========================================
-    // VERIFY CODE
-    // =========================================
 
     async function handleCode(e) {
         e.preventDefault();
@@ -231,10 +207,7 @@ function Login() {
         setError("");
     }
 
-    // =========================================
-    // RESEND CODE
-    // =========================================
-
+ 
     async function handleResend() {
         setError("");
 
@@ -251,9 +224,7 @@ function Login() {
         setCodeInput("");
     }
 
-    // =========================================
-    // GO BACK
-    // =========================================
+
 
     function goBack() {
         cancelSignUp();
@@ -262,9 +233,6 @@ function Login() {
         setStep("form");
     }
 
-    // =========================================
-    // DELETE ACCOUNT
-    // =========================================
 
     async function handleDelete(e) {
         e.preventDefault();
@@ -281,9 +249,6 @@ function Login() {
         setError("");
     }
 
-    // =========================================
-    // LOADING
-    // =========================================
 
     if (loading) {
         return (
@@ -293,9 +258,6 @@ function Login() {
         );
     }
 
-    // =========================================
-    // LOGGED IN USER
-    // =========================================
 
     if (user) {
         return (
@@ -379,10 +341,6 @@ function Login() {
         );
     }
 
-    // =========================================
-    // VERIFICATION CODE
-    // =========================================
-
     if (mode === "signup" && step === "code") {
         return (
             <AuthShell>
@@ -449,9 +407,6 @@ function Login() {
         );
     }
 
-    // =========================================
-    // SIGN IN / SIGN UP
-    // =========================================
 
     const isSignUp = mode === "signup";
 
@@ -459,7 +414,7 @@ function Login() {
         <AuthShell>
 
             <div className="auth__tabs" role="tablist">
-
+                <SocialLogin onSuccess={() => navigate("/")} />
                 <button
                     type="button"
                     role="tab"

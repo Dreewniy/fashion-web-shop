@@ -1,0 +1,51 @@
+.social {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 28px 0 8px;
+}
+
+.social__btn {
+    height: 48px;
+    border: 1px solid #000;
+    background: #fff;
+    color: #000;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.social__btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* контейнеры для кнопок Google и Telegram: их рисуют сами Google и Telegram */
+.social__widget {
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.social__or {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+.social__or::before,
+.social__or::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e2e2;
+}

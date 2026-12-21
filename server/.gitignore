@@ -7,3 +7,8 @@ shop.db
 !.env.example
 .DS_Store
 server/shop.db
+
+
+.env
+.env.*
+!.env.example

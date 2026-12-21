@@ -63,6 +63,14 @@ export function AuthProvider({ children }) {
         }
         return result
     }
+    async function socialSignIn(provider, payload) {
+    const result = await request('POST', `/api/auth/${provider}`, payload)
+
+    if (result.ok) {
+        setUser(result.user)
+    }
+    return result
+}
 
     async function signOut() {
         await request('POST', '/api/logout')
@@ -85,12 +93,21 @@ export function AuthProvider({ children }) {
     return request('POST', '/api/register/resend', { email: pending.email })
 }
 
-    return (
-        <AuthContext.Provider value={{
-            user, loading, pending,
-            startSignUp, verifyCode, signIn, signOut, deleteAccount, cancelSignUp,resendCode,
-        }}>
-            {children}
-        </AuthContext.Provider>
-    )
+   return (
+    <AuthContext.Provider value={{
+        user,
+        loading,
+        pending,
+        startSignUp,
+        verifyCode,
+        signIn,
+        socialSignIn,
+        signOut,
+        deleteAccount,
+        cancelSignUp,
+        resendCode
+    }}>
+        {children}
+    </AuthContext.Provider>
+)
 }

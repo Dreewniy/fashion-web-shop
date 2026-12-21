@@ -3,10 +3,12 @@ import cors from 'cors'
 import db from './db.js'
 import bcrypt from 'bcryptjs'
 import cookieParser from 'cookie-parser'
-import { randomInt, randomBytes } from 'node:crypto'
 import nodemailer from 'nodemailer'
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { randomInt, randomBytes, createHash, createHmac, timingSafeEqual } from 'node:crypto'
+import { OAuth2Client } from 'google-auth-library'
+import { createRemoteJWKSet, jwtVerify } from 'jose'
 
 
 const app = express()
@@ -445,9 +447,176 @@ app.delete('/api/cart', (req, res) => {
     return res.json({ ok: true, items: [] })
 })
 
+// ---------- ВХОД ЧЕРЕЗ GOOGLE / APPLE / TELEGRAM ----------
 
+// Создаёт сессию и ставит cookie (так же, как обычный вход)
+function startSession(res, userId) {
+    const token = randomBytes(32).toString('hex')
+    const week = 7 * 24 * 60 * 60 * 1000
+
+    db.prepare(
+        'INSERT INTO sessions (token, user_id, expires_at) VALUES (?, ?, ?)'
+    ).run(token, userId, Date.now() + week)
+
+    res.cookie('session', token, { httpOnly: true, sameSite: 'lax', maxAge: week })
+}
+
+// Находит пользователя по соцсети или создаёт нового.
+// Возвращает null, если такой email уже занят, а провайдер его не подтвердил.
+function findOrCreateSocialUser({ provider, providerId, email, emailVerified, name }) {
+    // 1. Эту соцсеть уже подключали
+    const linked = db.prepare(
+        'SELECT user_id FROM social_accounts WHERE provider = ? AND provider_user_id = ?'
+    ).get(provider, providerId)
+
+    if (linked) {
+        return db.prepare('SELECT id, name, email FROM users WHERE id = ?').get(linked.user_id) ?? null
+    }
+
+    // 2. Есть аккаунт с таким email: подключаем, но ТОЛЬКО если провайдер подтвердил email
+    //    (иначе можно было бы захватить чужой аккаунт)
+    let user = null
+    if (email) {
+        const existing = db.prepare('SELECT id, name, email FROM users WHERE email = ?').get(email)
+        if (existing) {
+            if (!emailVerified) return null
+            user = existing
+        }
+    }
+
+    // 3. Новый пользователь (у Telegram email нет, поэтому ставим служебный адрес)
+    if (!user) {
+        const finalName = (name || '').trim().slice(0, 80) || 'Customer'
+        const finalEmail = email || `${provider}_${providerId}@users.invalid`
+
+        // пароля нет: хэш, которому не соответствует никакой пароль
+        const result = db.prepare(
+            'INSERT INTO users (name, email, phone, password_hash) VALUES (?, ?, ?, ?)'
+        ).run(finalName, finalEmail, '', '!' + randomBytes(16).toString('hex'))
+
+        user = { id: Number(result.lastInsertRowid), name: finalName, email: finalEmail }
+    }
+
+    db.prepare(
+        'INSERT OR IGNORE INTO social_accounts (provider, provider_user_id, user_id) VALUES (?, ?, ?)'
+    ).run(provider, providerId, user.id)
+
+    return user
+}
+
+const EMAIL_TAKEN = 'This email is already registered. Sign in with your password'
+
+// ----- Google -----
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID)
+
+app.post('/api/auth/google', async (req, res) => {
+    try {
+        if (!process.env.GOOGLE_CLIENT_ID) {
+            return res.status(503).json({ error: 'Google sign-in is not set up yet' })
+        }
+
+        const ticket = await googleClient.verifyIdToken({
+            idToken: String(req.body.credential ?? ''),
+            audience: process.env.GOOGLE_CLIENT_ID,
+        })
+        const p = ticket.getPayload()
+
+        const user = findOrCreateSocialUser({
+            provider: 'google',
+            providerId: p.sub,
+            email: p.email ? p.email.toLowerCase() : null,
+            emailVerified: p.email_verified === true,
+            name: p.name || p.given_name,
+        })
+
+        if (!user) return res.status(409).json({ error: EMAIL_TAKEN })
+
+        startSession(res, user.id)
+        return res.json({ ok: true, user })
+    } catch (err) {
+        console.error('Google auth error:', err.message)
+        return res.status(401).json({ error: 'Google sign-in failed' })
+    }
+})
+
+// ----- Apple -----
+const appleKeys = createRemoteJWKSet(new URL('https://appleid.apple.com/auth/keys'))
+
+app.post('/api/auth/apple', async (req, res) => {
+    try {
+        const clientId = process.env.APPLE_CLIENT_ID
+        if (!clientId) {
+            return res.status(503).json({ error: 'Apple sign-in is not set up yet' })
+        }
+
+        const { payload } = await jwtVerify(String(req.body.idToken ?? ''), appleKeys, {
+            issuer: 'https://appleid.apple.com',
+            audience: clientId,
+        })
+
+        const user = findOrCreateSocialUser({
+            provider: 'apple',
+            providerId: String(payload.sub),
+            email: payload.email ? String(payload.email).toLowerCase() : null,
+            emailVerified: payload.email_verified === true || payload.email_verified === 'true',
+            name: String(req.body.name ?? ''),   // Apple присылает имя только при первом входе
+        })
+
+        if (!user) return res.status(409).json({ error: EMAIL_TAKEN })
+
+        startSession(res, user.id)
+        return res.json({ ok: true, user })
+    } catch (err) {
+        console.error('Apple auth error:', err.message)
+        return res.status(401).json({ error: 'Apple sign-in failed' })
+    }
+})
+
+// ----- Telegram -----
+app.post('/api/auth/telegram', (req, res) => {
+    const botToken = process.env.TELEGRAM_BOT_TOKEN
+    if (!botToken) {
+        return res.status(503).json({ error: 'Telegram sign-in is not set up yet' })
+    }
+
+    const data = req.body && typeof req.body === 'object' ? { ...req.body } : {}
+    const hash = String(data.hash ?? '')
+    delete data.hash
+
+    // Проверка подписи Telegram: HMAC-SHA256 от отсортированных полей, ключ = SHA256(токен бота)
+    const checkString = Object.keys(data)
+        .sort()
+        .map(key => `${key}=${data[key]}`)
+        .join('\n')
+
+    const secret = createHash('sha256').update(botToken).digest()
+    const expected = createHmac('sha256', secret).update(checkString).digest('hex')
+
+    const a = Buffer.from(expected)
+    const b = Buffer.from(hash)
+    const signatureOk = a.length === b.length && timingSafeEqual(a, b)
+
+    // данные не старше суток
+    const fresh = Date.now() / 1000 - Number(data.auth_date) < 86400
+
+    if (!signatureOk || !fresh || !data.id) {
+        return res.status(401).json({ error: 'Telegram sign-in failed' })
+    }
+
+    const user = findOrCreateSocialUser({
+        provider: 'telegram',
+        providerId: String(data.id),
+        email: null,
+        emailVerified: false,
+        name: [data.first_name, data.last_name].filter(Boolean).join(' ') || data.username,
+    })
+
+    startSession(res, user.id)
+    return res.json({ ok: true, user })
+})
 
 app.delete('/api/account', async (req, res) => {
+    db.prepare('DELETE FROM social_accounts WHERE user_id = ?').run(user.id)
     try {
         const user = getSessionUser(req)
 
