@@ -616,7 +616,6 @@ app.post('/api/auth/telegram', (req, res) => {
 })
 
 app.delete('/api/account', async (req, res) => {
-    db.prepare('DELETE FROM social_accounts WHERE user_id = ?').run(user.id)
     try {
         const user = getSessionUser(req)
 
@@ -630,20 +629,35 @@ app.delete('/api/account', async (req, res) => {
             return res.status(400).json({ error: 'Enter your password' })
         }
 
-        const full = db.prepare('SELECT password_hash FROM users WHERE id = ?').get(user.id)
-        const passwordOk = await bcrypt.compare(password, full.password_hash)
+        const full = db.prepare(
+            'SELECT password_hash FROM users WHERE id = ?'
+        ).get(user.id)
+
+        if (!full) {
+            return res.status(404).json({ error: 'Account not found' })
+        }
+
+        const passwordOk = await bcrypt.compare(
+            password,
+            full.password_hash
+        )
 
         if (!passwordOk) {
             return res.status(403).json({ error: 'Wrong password' })
         }
 
+        // Удаляем связанные данные
+        db.prepare('DELETE FROM social_accounts WHERE user_id = ?').run(user.id)
+        db.prepare('DELETE FROM cart_items WHERE user_id = ?').run(user.id)
         db.prepare('DELETE FROM sessions WHERE user_id = ?').run(user.id)
         db.prepare('DELETE FROM users WHERE id = ?').run(user.id)
 
         res.clearCookie('session')
+
         return res.json({ ok: true })
+
     } catch (err) {
-        console.error(err)
+        console.error('Account deletion error:', err)
         return res.status(500).json({ error: 'Server error' })
     }
 })
