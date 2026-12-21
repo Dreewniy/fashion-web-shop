@@ -42,4 +42,11 @@ db.exec(`
         PRIMARY KEY (user_id, product_id)
     )
 `)
+
+db.exec(`
+    CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+        email TEXT PRIMARY KEY,
+        created_at INTEGER NOT NULL
+    )
+`)
 export default db

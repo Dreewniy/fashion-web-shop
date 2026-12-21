@@ -1,37 +1,210 @@
-.all_footer {
-    background-color: rgba(191, 191, 191, 0.949);
-    color: black;
+/* ------------------------------------------------------------
+   Основной светлый футер
+   ------------------------------------------------------------ */
+.ft {
     width: 100%;
-    padding: 40px 0;
+    padding: 64px 5vw 28px;
+    background: #f3f2ef;
+    color: #111;
+    box-sizing: border-box;
 }
 
-.all-items {
+.ft *,
+.ft *::before,
+.ft *::after {
+    box-sizing: border-box;
+}
+
+.ft__grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1.7fr;
+    gap: 48px;
+}
+
+/* ---------- бренд ---------- */
+.ft__logo {
+    display: inline-block;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #111;
+    text-decoration: none;
+}
+
+.ft__tagline {
+    margin: 22px 0 0;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.ft__socials {
     display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 100px;
+    gap: 22px;
+    margin-top: 34px;
 }
 
-.footer-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+.ft__socials a {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    color: #111;
+    transition: opacity 0.2s, transform 0.2s;
 }
 
-.footer-item img {
-    width: 45px;
-    height: 45px;
-    object-fit: contain;
-    margin-bottom: 15px;
+.ft__socials a:hover {
+    opacity: 0.55;
+    transform: translateY(-2px);
 }
 
-.footer-item h3 {
+.ft__socials svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* ---------- колонки ссылок ---------- */
+.ft__col h4,
+.ft__news h4 {
+    margin: 0 0 18px;
     font-size: 16px;
-    margin-bottom: 8px;
+    font-weight: 500;
 }
 
-.footer-item p {
+.ft__col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.ft__col li + li {
+    margin-top: 12px;
+}
+
+.ft__col a {
+    color: #8a8a8a;
     font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.ft__col a:hover {
+    color: #111;
+}
+
+/* ---------- подписка ---------- */
+.ft__news p {
+    margin: 0;
+    max-width: 380px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #8a8a8a;
+}
+
+.ft__form {
+    display: flex;
+    max-width: 440px;
+    margin-top: 24px;
+}
+
+.ft__form input {
+    flex: 1;
+    min-width: 0;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #dcdcd8;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+    background: #f3f2ef;
+    color: #111;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.ft__form input:focus {
+    border-color: #111;
+}
+
+.ft__form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 52px;
+    border: 0;
+    border-radius: 0 8px 8px 0;
+    background: #1f2323;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.ft__form button:hover {
+    background: #000;
+}
+
+.ft__news .ft__thanks {
+    margin-top: 12px;
+    color: #111;
+}
+
+/* ---------- нижняя строка ---------- */
+.ft__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 72px;
+}
+
+.ft__bottom p {
+    margin: 0;
+    font-size: 13px;
+    color: #8a8a8a;
+}
+
+.ft__legal {
+    display: flex;
+    gap: 36px;
+}
+
+.ft__legal a {
+    font-size: 13px;
     color: #555;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.ft__legal a:hover {
+    color: #111;
+}
+
+/* ---------- планшет ---------- */
+@media (max-width: 1000px) {
+    .ft__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 32px;
+    }
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 560px) {
+    .ft {
+        padding: 44px 24px 24px;
+    }
+
+    .ft__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ft__bottom {
+        margin-top: 44px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ft__legal {
+        gap: 24px;
+    }
 }

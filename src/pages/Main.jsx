@@ -8,11 +8,11 @@ import { useEffect, useState, useContext } from 'react';
 import { animate, onScroll } from 'animejs';
 import MenWomenKids from "../menWomenKids/MenWomenKids.jsx";
 import NewVibes from "../newVibes/NewVibes.jsx";
-import FashionCard from "../fashionCard/fashionCard.jsx";
 import Footer from "../footer/footer.jsx";
 import { CartContext } from '../context/CartContext.jsx';
 import { FavoritesContext } from '../context/FavoritesContext.jsx';
 import { CartContextUsers } from '../context/CartContextUsers.jsx';
+import StoryBanner from '../storyBanner/StoryBanner.jsx';
 function Hero(){
     const { totalCount } = useContext(CartContextUsers)
     const { cart } = useContext(CartContext)
@@ -203,7 +203,7 @@ function Hero(){
 
             <NewVibes />
             <MenWomenKids />
-            <FashionCard />
+            <StoryBanner />
             <Footer />
         </>
     )

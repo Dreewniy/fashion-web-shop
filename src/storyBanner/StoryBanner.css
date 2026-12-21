@@ -1,0 +1,148 @@
+.sb {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    width: 100%;
+    min-height: 460px;
+    background: #111;
+    color: #fff;
+}
+
+.sb *,
+.sb *::before,
+.sb *::after {
+    box-sizing: border-box;
+}
+
+/* ---------- фото слева ---------- */
+.sb__photo {
+    position: relative;
+    overflow: hidden;
+    min-height: 320px;
+    background: #2a2a2a;
+}
+
+.sb__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb:hover .sb__photo img {
+    transform: scale(1.03);
+}
+
+/* ---------- тёмная панель справа ---------- */
+.sb__panel {
+    display: flex;
+    align-items: center;
+    padding: 56px 6vw;
+    background: #111;
+}
+
+.sb__content {
+    max-width: 420px;
+}
+
+.sb__eyebrow {
+    margin: 0 0 14px;
+    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #bdbdbd;
+}
+
+.sb__title {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: #fff;
+}
+
+.sb__text {
+    margin: 20px 0 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #c9c9c9;
+}
+
+.sb__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 30px;
+    padding: 13px 22px;
+    border: 1px solid #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s;
+}
+
+.sb__btn span {
+    transition: transform 0.25s;
+}
+
+.sb__btn:hover {
+    background: #fff;
+    color: #111;
+}
+
+.sb__btn:hover span {
+    transform: translateX(5px);
+}
+
+/* ---------- появление при прокрутке ---------- */
+.sb__photo,
+.sb__content {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sb__content {
+    transition-delay: 0.15s;
+}
+
+.sb.is-in .sb__photo,
+.sb.is-in .sb__content {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- телефон ---------- */
+@media (max-width: 900px) {
+    .sb {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .sb__photo {
+        min-height: 300px;
+    }
+
+    .sb__panel {
+        padding: 44px 24px 52px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sb__photo,
+    .sb__content {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

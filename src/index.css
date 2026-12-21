@@ -1,3 +1,4 @@
+
 @font-face {
     font-family: "Inter";
     src: url("./fonts/Inter-Medium.ttf") format("truetype");
@@ -294,6 +295,9 @@ p {
     display: none;
 }
 
+/* ============================================================
+   МОБИЛЬНАЯ ВЕРСИЯ (до 900px)
+   ============================================================ */
 @media (max-width: 900px) {
     /* прячем десктопные иконки и категории из hero */
     .hero-actions,
@@ -301,6 +305,62 @@ p {
         display: none;
     }
 
+    /* ---------- главный экран: фото сверху, кнопки отдельной полосой снизу ---------- */
+
+    /* высота героя: достаточно места и для фото, и для нижней полосы */
+    .hero {
+        height: calc(100svh - 80px);
+        min-height: 700px;
+    }
+
+    /* фото живёт между верхом (80px) и нижней полосой (170px) */
+    .hero-image-wrapper {
+        top: 80px;
+        bottom: 170px;
+        height: auto;
+        transform: translateX(-50%);
+    }
+
+    .hero-image {
+        height: 100%;
+        width: auto;
+        max-width: 92vw;
+        object-fit: contain;
+    }
+
+    /* большая надпись SAKO остаётся по центру зоны фото */
+    .hero-title {
+        top: calc(50% - 90px);
+    }
+
+    /* нижняя полоса: кнопка и "Explore" в одну строку */
+    .hero-bottom {
+        left: 20px;
+        right: 20px;
+        bottom: 24px;
+        gap: 16px;
+        justify-content: space-between;
+    }
+
+    .hero .shop-button {
+        width: 150px;
+        height: 48px;
+        font-size: 11px;
+    }
+
+    .explore {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    /* подпись NEW COLLECTION 2026 прямо над полосой, справа */
+    .new-collection {
+        right: 20px;
+        bottom: 88px;
+        text-align: right;
+    }
+
+    /* ---------- бургер-меню ---------- */
     .burger {
         display: block;
         position: fixed;
@@ -414,5 +474,20 @@ p {
         margin-left: auto;
         font-size: 12px;
         color: #888;
+    }
+}
+
+/* ============================================================
+   совсем узкие телефоны (до 420px)
+   ============================================================ */
+@media (max-width: 420px) {
+    .hero .shop-button {
+        width: 130px;
+        height: 44px;
+        font-size: 10px;
+    }
+
+    .explore {
+        font-size: 10px;
     }
 }
