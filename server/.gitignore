@@ -21,3 +21,8 @@ server/shop.db
 
 node_modules/
 shop.db
+
+# Environment variables
+.env
+.env.*
+!.env.example
