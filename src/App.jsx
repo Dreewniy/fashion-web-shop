@@ -26,7 +26,7 @@ import WomenImg from "./womenImg/WomenImg.jsx";
 import TrousersWomen from "./allPageWomen/Trousers.jsx";
 import JeansWomen from "./allPageWomen/Jeans.jsx";
 import WomenShoes from "./allPageWomen/Shoes.jsx";
-import WomenSweaters from "./allPageWomen/sweaters.jsx";
+import WomenSweaters from "./allPageWomen/Sweaters.jsx";
 import WomenCoats from "./allPageWomen/Coats.jsx";
 import WomenLongSleeve from "./allPageWomen/LongeSleeve.jsx";
 
@@ -40,6 +40,7 @@ import Models from "./Shop/Models.jsx";
 
 import { AuthProvider } from "./context/LoginContext.jsx";
 import Login from "./login/Login.jsx";
+import BuyNow from "./pages/BuyNow/BuyNow.jsx";
 
 function App() {
     return (
@@ -59,6 +60,7 @@ function App() {
 
                                 <Route path="/beauty/:category/:id" element={<BeautyShop />} />
                                 <Route path="/beauty" element={<Beauty />} />
+                                <Route path="/buynow" element={<BuyNow />} />
 
                                 <Route path="/favorites" element={<Favorites />} />
                                 <Route path="/cart" element={<Cart />} />

@@ -1,3 +1,4 @@
+import Bestseller from '../components/Bestseller';
 import { models } from '../Shop/ModelData';
 import './newVibes.css';
 import { Link } from 'react-router-dom';
@@ -49,6 +50,7 @@ function NewVibes() {
                     </div>
                 ))}
             </div>
+            <Bestseller/>
         </section>
     );
 }
