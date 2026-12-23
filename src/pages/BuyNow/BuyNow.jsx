@@ -16,7 +16,7 @@ function BuyNow() {
                 <section className="buy-now-grid">
                     {bestsellerProducts.map((product) => (
                         <Link
-                            to={`/models/${product.category}/${product.modelId}`}
+                            to={`/bestseller/${product.category}/${product.modelId}`}
                             className="buy-now-card"
                             key={product.id}
                         >

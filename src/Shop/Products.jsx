@@ -7,6 +7,8 @@ import searchIcon from '../assets/icons/search.png'
 import deliveryIcon from '../assets/icons/delivery.png'
 import './ProductPage.css'
 
+
+
 const sizes = ['S', 'M', 'L', 'XL']
 
 const TABS = [
@@ -14,6 +16,7 @@ const TABS = [
     { key: 'shipping', label: 'Shipping & Returns' },
     { key: 'about', label: 'About SAKO' },
 ]
+
 
 // "KIDSCOATSDATA" -> "KIDSCOATS" (убираем технический хвост из названия категории)
 function prettyCategory(value) {

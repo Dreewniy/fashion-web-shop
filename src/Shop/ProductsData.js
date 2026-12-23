@@ -1,10 +1,9 @@
-
 import MenTrousersAll from '../pageAllCoats/MenTrousersData'
 import MenSweatersData from '../pageAllCoats/MenSweaters'
 import MenShoesData from '../pageAllCoats/MenShous'
 import MenPolos from '../pageAllCoats/MenPolosData'
 import MenJeansData from '../pageAllCoats/MenJeansData'
-import MenCoatsData from  '../pageAllCoats/CoatsMenData'
+import MenCoatsData from '../pageAllCoats/CoatsMenData'
 import WomenJeansData from '../allPageWomen/Jeans'
 import WomenShoesData from '../allPageWomen/Shoes'
 import WomenSweatersData from '../allPageWomen/Sweaters'
@@ -14,7 +13,7 @@ import WomenLongSleeveData from '../allPageWomen/LongeSleeve'
 import KidsCoatsData from '../kidsImg/Kids'
 import { beautyCategories } from '../beauty/Beauty'
 import { models } from './ModelData'
-
+import { bestsellerParts } from '../data/bestsellerData'
 
 function addProductInfo(products, category) {
     return products.map((product, index) => ({
@@ -22,34 +21,40 @@ function addProductInfo(products, category) {
         id: `${category}-${index + 1}`,
         category,
         price: Number(
-            String(product.text1 ?? product.subtitle ?? '')
-                .replace(/[^\d.]/g, '')
-                
+            String(product.text1 ?? product.subtitle ?? '').replace(/[^\d.]/g, '')
         ) || 0,
-        
     }))
 }
+
 function addOutfitParts(list) {
     return list.flatMap((model) =>
         model.items.map((item, index) => ({
-            ...item,                                  // img, price, text1 come from here
+            ...item,
             id: `${model.id}-part-${index + 1}`,
             category: 'outfits',
-            text: item.name,                          // product title, e.g. "Longsleeve"
-            subtitle: model.title,                    // e.g. "Black Longsleeve & Blue Jeans"
-            description: item.text,                   // keep the long description
+            text: item.name,
+            subtitle: item.text1 ?? `${item.price ?? 0}$`,
+            description: item.text,
             modelId: model.id,
             price: item.price ?? 0,
             text1: item.text1 ?? `${item.price ?? 0}$`,
-            subtitle: item.text1 ?? `${item.price}$`,
-            
         }))
     )
 }
 
+function addBestsellerInfo(parts) {
+    return parts.map((part) => ({
+        ...part,
+        text: part.name,          // название
+        subtitle: part.text1,     // цена
+        description: part.text,   // описание
+    }))
+}
+
 export const categories = {
-     ...beautyCategories, 
-     modelsdata: addOutfitParts(models, 'modelsdata'),
+    ...beautyCategories,
+    bestseller: addBestsellerInfo(bestsellerParts),
+    modelsdata: addOutfitParts(models),
     kidscoatsdata: addProductInfo(KidsCoatsData, 'kidscoatsdata'),
     womenlongsleeve: addProductInfo(WomenLongSleeveData, 'womenlongsleeve'),
     womencoats: addProductInfo(WomenCoatsData, 'womencoats'),
@@ -67,12 +72,10 @@ export const categories = {
 
 export const allProducts = Object.entries(categories).flatMap(
     ([category, list]) =>
-        list.map(product => ({
+        list.map((product) => ({
             ...product,
             category,
-            
         }))
 )
-    
 
 export const products = allProducts

@@ -41,6 +41,7 @@ import Models from "./Shop/Models.jsx";
 import { AuthProvider } from "./context/LoginContext.jsx";
 import Login from "./login/Login.jsx";
 import BuyNow from "./pages/BuyNow/BuyNow.jsx";
+import BestsellerModel from "./pages/BuyNow/BestsellerModel.jsx";
 
 function App() {
     return (
@@ -57,6 +58,7 @@ function App() {
 
                                 <Route path="/shop/:category/:id" element={<ProductShop />} />
                                 <Route path="/models/:category/:id" element={<Models />} />
+                                 <Route path="/bestseller/:category/:id" element={<BestsellerModel />} />
 
                                 <Route path="/beauty/:category/:id" element={<BeautyShop />} />
                                 <Route path="/beauty" element={<Beauty />} />

@@ -123,9 +123,9 @@ const defaultOutfit = {
 
 function addModelInfo(data) {
     return data.map((model) => ({
-        ...model,
         ...defaultOutfit,
         ...OutfitsData[model.id],
+         ...model,
     }))
 }
 
