@@ -1,112 +1,114 @@
 section:has(> .girl_coats_card) {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  max-width: 1960px;
-  margin: 0 auto;
-  padding: 22px;
-  box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+    background: #f9f7f2;
+    box-sizing: border-box;
 }
 
 .girl_coats_card {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 1 / 1;
-  background: #fff;
-  visibility: hidden;
-  animation: cardShow 0.01s steps(1, end) both;
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #eceae5;
+    animation: cardShow 0.7s ease both;
 }
 
-/* резкое появление по очереди */
-.girl_coats_card:nth-child(1)  { animation-delay: 0s; }
-.girl_coats_card:nth-child(2)  { animation-delay: 0.25s; }
-.girl_coats_card:nth-child(3)  { animation-delay: 0.5s; }
-.girl_coats_card:nth-child(4)  { animation-delay: 0.75s; }
-.girl_coats_card:nth-child(5)  { animation-delay: 1s; }
-.girl_coats_card:nth-child(6)  { animation-delay: 1.25s; }
-.girl_coats_card:nth-child(7)  { animation-delay: 1.5s; }
-.girl_coats_card:nth-child(8)  { animation-delay: 1.75s; }
-.girl_coats_card:nth-child(9)  { animation-delay: 2s; }
-.girl_coats_card:nth-child(10) { animation-delay: 2.25s; }
-.girl_coats_card:nth-child(11) { animation-delay: 2.5s; }
-.girl_coats_card:nth-child(12) { animation-delay: 2.75s; }
+/* появление по очереди */
+.girl_coats_card:nth-child(2)    { animation-delay: 0.15s; }
+.girl_coats_card:nth-child(3)    { animation-delay: 0.3s; }
+.girl_coats_card:nth-child(4)    { animation-delay: 0.45s; }
+.girl_coats_card:nth-child(5)    { animation-delay: 0.6s; }
+.girl_coats_card:nth-child(6)    { animation-delay: 0.75s; }
+.girl_coats_card:nth-child(n+7)  { animation-delay: 0.9s; }
 
 @keyframes cardShow {
-  0%   { visibility: hidden; }
-  100% { visibility: visible; }
+    from { opacity: 0; }
+    to   { opacity: 1; }
 }
 
 .girl_coats_card a {
-  display: block;
-  width: 100%;
-  height: 100%;
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
 .girl_coats_card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-  opacity: 0;
-  transition: transform 0.6s ease; /* только зум при наведении */
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0;
+    transition: opacity 0.5s ease, transform 0.9s ease;
 }
 
 .girl_coats_card.loaded img {
-  opacity: 1;
+    opacity: 1;
 }
 
 .girl_coats_card:hover img {
-  transform: scale(1.05);
+    transform: scale(1.03);
 }
 
+/* мягкое затемнение снизу */
 .girl_coats_card::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 35%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
-  pointer-events: none;
-  opacity: 0;
-}
-
-.girl_coats_card.loaded::after {
-  opacity: 1;
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 40%);
+    pointer-events: none;
 }
 
 .girl_coats_card h3 {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 28px;
-  margin: 0;
-  text-align: center;
-  color: #fff;
-  font-family: 'Times New Roman', Georgia, serif;
-  font-size: 56px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0;
+    position: absolute;
+    z-index: 1;
+    left: 28px;
+    right: 28px;
+    bottom: 26px;
+    margin: 0;
+    color: #fff;
+    font-family: inherit;
+    font-size: clamp(20px, 2.4vw, 32px);
+    font-weight: 400;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    pointer-events: none;
 }
 
-.girl_coats_card.loaded h3 {
-  opacity: 1;
+.girl_coats_card h3::after {
+    content: "SHOP NOW →";
+    display: block;
+    margin-top: 10px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    opacity: 0.8;
 }
 
-@media (max-width: 768px) {
-  section {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 14px;
-  }
+@media (max-width: 600px) {
+    section:has(> .girl_coats_card) {
+        gap: 8px;
+        padding: 8px 8px 32px;
+    }
 
-  .girl_coats_card h3 {
-    font-size: 36px;
-    bottom: 18px;
-  }
+    .girl_coats_card {
+        aspect-ratio: 3 / 4;
+    }
+
+    .girl_coats_card h3 {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        font-size: 14px;
+        letter-spacing: 2px;
+    }
+
+    .girl_coats_card h3::after {
+        margin-top: 6px;
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
 }

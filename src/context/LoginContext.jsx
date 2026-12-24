@@ -2,7 +2,7 @@ import { createContext, useEffect, useState } from "react";
 
 export const AuthContext = createContext()
 
-const API = 'http://localhost:3002'
+const API = ''
 
 export async function request(method, path, body) {
     try {

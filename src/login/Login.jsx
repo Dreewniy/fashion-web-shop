@@ -1,9 +1,9 @@
 import { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context/LoginContext";
 import premiumModel from "../assets/premiumImg/premiumModel.png";
-import "./Login.css";
 import SocialLogin from "./SocialLogin";
-import { useNavigate } from "react-router-dom";
+import "./Login.css";
 
 
 function PasswordInput({ value, onChange, placeholder, autoComplete, minLength }) {
@@ -71,42 +71,17 @@ function AuthShell({ children }) {
         <main className="auth">
 
             <aside className="auth__brand">
-
-                <img
-                    className="auth__cast auth__cast--soft"
-                    src={premiumModel}
-                    alt=""
-                    aria-hidden="true"
-                />
-
-                <img
-                    className="auth__cast auth__cast--sharp"
-                    src={premiumModel}
-                    alt=""
-                    aria-hidden="true"
-                />
-
+                <img className="auth__cast auth__cast--soft" src={premiumModel} alt="" aria-hidden="true" />
+                <img className="auth__cast auth__cast--sharp" src={premiumModel} alt="" aria-hidden="true" />
                 <div className="auth__floor-shadow" aria-hidden="true" />
-
-                <img
-                    className="auth__image"
-                    src={premiumModel}
-                    alt=""
-                    aria-hidden="true"
-                />
+                <img className="auth__image" src={premiumModel} alt="" aria-hidden="true" />
 
                 <h2 className="auth__logo">SAKO</h2>
-
-                <p className="auth__tagline">
-                    Fashion that moves with you.
-                </p>
-
+                <p className="auth__tagline">Fashion that moves with you.</p>
             </aside>
 
             <section className="auth__panel">
-                <div className="auth__box">
-                    {children}
-                </div>
+                <div className="auth__box">{children}</div>
             </section>
 
         </main>
@@ -114,9 +89,8 @@ function AuthShell({ children }) {
 }
 
 
-
 function Login() {
-const navigate = useNavigate();
+    const navigate = useNavigate();
     const {
         user,
         loading,
@@ -146,8 +120,6 @@ const navigate = useNavigate();
     const [codeLeft, startCodeTimer] = useCountdown();
     const [resendLeft, startResendTimer] = useCountdown();
 
-
-
     function goMode(next) {
         setMode(next);
         setStep("form");
@@ -158,15 +130,8 @@ const navigate = useNavigate();
         e.preventDefault();
 
         const result = await signIn({ email, password });
-
-        if (!result.ok) {
-            setError(result.error);
-            return;
-        }
-
-        setError("");
+        setError(result.ok ? "" : result.error);
     }
-
 
     async function handleSignUp(e) {
         e.preventDefault();
@@ -180,7 +145,6 @@ const navigate = useNavigate();
 
         startCodeTimer(result.expiresIn);
         startResendTimer(result.resendIn);
-
         setError("");
         setStep("code");
     }
@@ -207,7 +171,6 @@ const navigate = useNavigate();
         setError("");
     }
 
- 
     async function handleResend() {
         setError("");
 
@@ -224,15 +187,12 @@ const navigate = useNavigate();
         setCodeInput("");
     }
 
-
-
     function goBack() {
         cancelSignUp();
         setCodeInput("");
         setError("");
         setStep("form");
     }
-
 
     async function handleDelete(e) {
         e.preventDefault();
@@ -269,20 +229,18 @@ const navigate = useNavigate();
 
                 <h1 className="auth__title">Welcome, {user.name}</h1>
 
-                <p className="auth__muted">{user.email}</p>
+                {/* служебный адрес пользователей Telegram не показываем */}
+                {!user.email.endsWith("@users.invalid") && (
+                    <p className="auth__muted">{user.email}</p>
+                )}
 
                 <div className="auth__actions">
 
-                    <button
-                        type="button"
-                        className="auth__btn"
-                        onClick={signOut}
-                    >
+                    <button type="button" className="auth__btn" onClick={signOut}>
                         LOG OUT
                     </button>
 
                     {!showDelete ? (
-
                         <button
                             type="button"
                             className="auth__link auth__link--danger"
@@ -290,9 +248,7 @@ const navigate = useNavigate();
                         >
                             Delete account
                         </button>
-
                     ) : (
-
                         <form className="auth__form" onSubmit={handleDelete}>
 
                             <p className="auth__hint">
@@ -307,16 +263,9 @@ const navigate = useNavigate();
                                 onChange={e => setDeletePassword(e.target.value)}
                             />
 
-                            {error && (
-                                <p className="auth__error" role="alert">
-                                    {error}
-                                </p>
-                            )}
+                            {error && <p className="auth__error" role="alert">{error}</p>}
 
-                            <button
-                                type="submit"
-                                className="auth__btn auth__btn--danger"
-                            >
+                            <button type="submit" className="auth__btn auth__btn--danger">
                                 DELETE FOR GOOD
                             </button>
 
@@ -332,7 +281,6 @@ const navigate = useNavigate();
                             </button>
 
                         </form>
-
                     )}
 
                 </div>
@@ -340,6 +288,7 @@ const navigate = useNavigate();
             </AuthShell>
         );
     }
+
 
     if (mode === "signup" && step === "code") {
         return (
@@ -372,11 +321,7 @@ const navigate = useNavigate();
                         required
                     />
 
-                    {error && (
-                        <p className="auth__error" role="alert">
-                            {error}
-                        </p>
-                    )}
+                    {error && <p className="auth__error" role="alert">{error}</p>}
 
                     <button type="submit" className="auth__btn">
                         VERIFY
@@ -390,16 +335,10 @@ const navigate = useNavigate();
                     onClick={handleResend}
                     disabled={resendLeft > 0}
                 >
-                    {resendLeft > 0
-                        ? `Resend code in ${resendLeft}s`
-                        : "Resend code"}
+                    {resendLeft > 0 ? `Resend code in ${resendLeft}s` : "Resend code"}
                 </button>
 
-                <button
-                    type="button"
-                    className="auth__link"
-                    onClick={goBack}
-                >
+                <button type="button" className="auth__link" onClick={goBack}>
                     ← Change my data
                 </button>
 
@@ -413,8 +352,9 @@ const navigate = useNavigate();
     return (
         <AuthShell>
 
+            <SocialLogin onSuccess={() => navigate("/")} />
+
             <div className="auth__tabs" role="tablist">
-                <SocialLogin onSuccess={() => navigate("/")} />
                 <button
                     type="button"
                     role="tab"
@@ -434,13 +374,9 @@ const navigate = useNavigate();
                 >
                     SIGN UP
                 </button>
-
             </div>
 
-            <form
-                className="auth__form"
-                onSubmit={isSignUp ? handleSignUp : handleSignIn}
-            >
+            <form className="auth__form" onSubmit={isSignUp ? handleSignUp : handleSignIn}>
 
                 {isSignUp && (
                     <input
@@ -484,11 +420,7 @@ const navigate = useNavigate();
                     onChange={e => setPassword(e.target.value)}
                 />
 
-                {error && (
-                    <p className="auth__error" role="alert">
-                        {error}
-                    </p>
-                )}
+                {error && <p className="auth__error" role="alert">{error}</p>}
 
                 <button type="submit" className="auth__btn">
                     {isSignUp ? "SEND CODE" : "SIGN IN"}
